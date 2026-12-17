@@ -463,6 +463,24 @@ function show(i, n) {
     ? starts.filter((x) => x <= n).length - 1
     : renderAlgorithm(i, n);
   if (slide) renderMachine(l, slide, i);
+  if (window.renderMathInElement) {
+    renderMathInElement($("section"), {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+      ],
+      ignoredTags: [
+        "script",
+        "noscript",
+        "style",
+        "textarea",
+        "pre",
+        "code",
+        "svg",
+      ],
+      throwOnError: false,
+    });
+  }
   $("section").scrollTop = 0;
   $("nav").innerHTML = draw(
     topics,
