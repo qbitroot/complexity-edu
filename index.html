@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dynamic Programming · VZaV</title>
+  <link rel="stylesheet" href="deck.css" />
+  <body>
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="42" fill="#704adc">
+          <path d="M1 26l19 10 19-10v5L20 41 1 31z" />
+          <path d="M1 17l19 10 19-10v5L20 32 1 22z" />
+          <path d="M1 12L20 2l19 10-19 10z" /></svg
+        ><span>Dynamic<br />Programming</span>
+      </div>
+      <div id="decks" role="tablist" aria-label="Chapters">
+        <a href="#dp" data-deck="dp" role="tab">DP</a>
+        <a href="#machines" data-deck="machines" role="tab">Machines</a>
+        <a href="#theorems" data-deck="theorems" role="tab">Theorems</a>
+        <a href="#np" data-deck="np" role="tab">P, NP &amp; Red.</a>
+        <a href="#approx" data-deck="approx" role="tab">Approx &amp; Prob</a>
+      </div>
+      <div class="label">Contents</div>
+      <nav></nav>
+      <a id="source" target="_blank" rel="noopener"
+        ><span>VZaV lecture notes<small></small></span
+      ></a>
+    </aside>
+    <main>
+      <header>
+        <button
+          id="menu"
+          aria-label="Toggle contents"
+          title="Toggle contents"
+        ></button>
+        <div id="phases"></div>
+        <button
+          id="full"
+          aria-label="Toggle fullscreen"
+          title="Toggle fullscreen"
+        ></button>
+      </header>
+      <section aria-live="polite"></section>
+      <footer>
+        <span id="count"></span>
+        <div id="progress"></div>
+        <span class="hint"><kbd>Space</kbd> to advance</span
+        ><button id="back" aria-label="Previous step"></button
+        ><button id="next"></button>
+      </footer>
+    </main>
+    <script src="lessons.js"></script>
+    <script src="machines.js"></script>
+    <script src="theorems.js"></script>
+    <script src="np.js"></script>
+    <script src="approx.js"></script>
+    <script src="deck.js"></script>
+  </body>
+</html>
