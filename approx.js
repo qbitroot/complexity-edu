@@ -367,7 +367,7 @@ const approxLessons = [
         table(
           "Part|Requirement|Example: TSP",
           "Goal|min or max|min (shortest tour)",
-          "Relation R|Poly-bounded |y| ≤ p(|x|), R ∈ P|y = HamCycle of Kₙ",
+          "Relation R|Poly-bounded &#124;y&#124; ≤ p(&#124;x&#124;), R ∈ P|y = HamCycle of Kₙ",
           "Measure m|m : Σ* × Σ* → ℕ in poly time|Weight of tour y",
         ),
         "Every NPO problem has THREE versions: (1) Constructive (build optimal y), (2) Value (output optimal number m*(x)), and (3) Decision (L_A = {x#k | ∃y: m(x,y) ≤ k}, which is ALWAYS in NP!).",

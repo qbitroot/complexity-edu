@@ -798,7 +798,7 @@ const theoremLessons = [
         "We never store the sets Dᵢ(w) — only counters and a few configurations at a time!",
         table(
           "Stored variable|Range|Bits needed",
-          "Step index i & counters Nᵢ, Nᵢ₊₁, seen|0 … |K(n)| ≤ c^f(n)|O(f(n))",
+          "Step index i & counters Nᵢ, Nᵢ₊₁, seen|0 … &#124;K(n)&#124; ≤ c^f(n)|O(f(n))",
           "Current candidate C' and test config C|Elements of K(n)|O(f(n))",
           "Active config along guessed path|Element of K(n)|O(f(n))",
           "Total nondeterministic space|Constant # of O(f(n)) items|O(f(n))",
@@ -842,7 +842,7 @@ const theoremLessons = [
         "The Diagonal Machine M₂",
         "On input w of length n, M₂ guarantees L(M₂) ∈ DSPACE(S₂(n)) by three rules:",
         table(
-          "Rule|Action of M₂ on input w (|w| = n)",
+          "Rule|Action of M₂ on input w (&#124;w&#124; = n)",
           "(i) Space fence|Mark S₂(n) work cells (using constructibility); reject if simulation ever exceeds S₂(n)",
           "(ii) Syntax check|If w is not a valid prefix code 1*⟨M₁⟩, reject",
           "(iii) Flip answer|Simulate M₁ on w for at most 2^S₂(n) steps; ACCEPT w ⇔ M₁ does NOT accept within 2^S₂(n) steps",
