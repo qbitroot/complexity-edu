@@ -354,10 +354,29 @@ header {
   border-bottom: 1px solid var(--line);
   justify-content: space-between;
 }
-header > button {
+header > button,
+header .tools button {
   width: 36px;
   height: 36px;
   color: #686673;
+}
+header .tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+#cheat {
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--purple);
+  background: var(--lav);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+#cheat:hover {
+  background: #e1d8ff;
 }
 #phases {
   min-width: 0;
