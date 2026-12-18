@@ -309,24 +309,44 @@ nav .on:after {
   margin-left: auto;
   background: var(--purple);
 }
-#source {
-  margin: auto 0 3vh;
-  padding: 14px 1vw;
-  color: #625f70;
-  font-size: 14px;
+#sources {
+  margin: auto 0 2.2vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#sources a {
+  padding: 9px 9px;
+  color: #534f63;
+  background: #eceaf3;
+  font-size: 12.5px;
   justify-content: start;
-  font-weight: 600;
+  font-weight: 650;
+  gap: 6px;
+  border-radius: 9px;
+  min-width: 0;
+}
+#sources a:hover {
+  background: var(--lav);
+  color: var(--purple);
+}
+#sources a span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 small {
   display: block;
-  font-size: 12px;
-  font-weight: 450;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--muted);
-  margin-top: 4px;
+  margin-top: 2px;
 }
-#source svg:last-child {
+#sources a svg:last-child {
   margin-left: auto;
-  width: 16px;
+  width: 13px;
+  flex: none;
 }
 main {
   flex: 1;

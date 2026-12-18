@@ -398,6 +398,96 @@ const diagrams = [
   bins,
 ];
 const pad = (n) => String(n).padStart(2, "0");
+const skriptaMap = {
+  machines: [
+    [3, 3, 4, 4, 6],
+    [7, 7, 8, 8, 12],
+    [10, 10, 10, 10, 11],
+    [11, 11, 11, 11, 11, 13, 13],
+    [5, 5, 5, 6, 6, 6, 6, 6],
+    [6],
+    [6],
+  ],
+  theorems: [
+    [24, 24, 15, 26, 26, 24, 27],
+    [24, 24, 25, 25, 25, 25, 25, 25],
+    [32, 32, 33, 33, 33],
+    [16, 16, 16, 16, 18],
+    [27, 27, 28, 28],
+    [19, 19, 22, 22],
+    [30, 30, 30, 30, 31, 31],
+  ],
+  np: [
+    [55, 14, 36, 36, 36],
+    [37, 37, 38, 41],
+    [44, 45, 45],
+    [46, 48, 48],
+    [49, 49, 51],
+    [55, 58, 58, 58, 60],
+    [94, 94, 97, 98],
+    [101, 103],
+  ],
+  approx: [
+    [63, 64, 64],
+    [66, 66, 75, 76],
+    [69, 71, 73],
+    [79, 80, 82, 84],
+    [85, 85],
+    [86, 87, 88],
+    [105, 111, 114],
+  ],
+};
+const dpSlides = [
+  ["slidy_6_tlac.pdf", "Slides 06", 8],
+  ["slidy_6_tlac.pdf", "Slides 06", 8],
+  ["slidy_7_tlac.pdf", "Slides 07", 11],
+  ["slidy_7_tlac.pdf", "Slides 07", 14],
+  ["slidy_6_tlac.pdf", "Slides 06", 15],
+  ["slidy_6_tlac.pdf", "Slides 06", 2],
+  ["slidy_6_tlac.pdf", "Slides 06", 3],
+  ["slidy_6_tlac.pdf", "Slides 06", 6],
+  ["slidy_7_tlac.pdf", "Slides 07", 9],
+];
+const shortDeck = {
+  "1_MRAM_TS_ slidy.pdf": "Slides 01",
+  "slidy_2_tlac.pdf": "Slides 02",
+  "slidy_3_tlac.pdf": "Slides 03",
+  "04slidy.pdf": "Slides 04",
+  "slidy_5_tlac.pdf": "Slides 05",
+  "slidy_6_tlac.pdf": "Slides 06",
+  "slidy_7_tlac.pdf": "Slides 07",
+  "08_tlac.pdf": "Slides 08",
+  "slidy_09.pdf": "Slides 09",
+  "10_spolu_tlac.pdf": "Slides 10",
+  "HennieStearns66.pdf": "HS66 Paper",
+};
+function resolveSources(i, n, l, slide) {
+  if (!slide) {
+    const [sf, sl, sp] = dpSlides[i];
+    return [
+      [
+        "VZaV_skripta_dec2025.pdf",
+        "Skripta",
+        l.page + 5,
+        `${l.ref} · p. ${l.page}`,
+      ],
+      [sf, sl, sp, `PDF · p. ${sp}`],
+    ];
+  }
+  const mapRow = skriptaMap[currentDeck]?.[i] || [1];
+  const bookPage = mapRow[Math.min(n, mapRow.length - 1)];
+  let [pf, , pp] = slide.source;
+  if (pf === "VZaV_skripta_dec2025.pdf") {
+    [pf, pp] =
+      currentDeck === "np" && i === 4
+        ? ["slidy_6_tlac.pdf", 2]
+        : ["10_spolu_tlac.pdf", 3];
+  }
+  return [
+    ["VZaV_skripta_dec2025.pdf", "Skripta", bookPage + 5, `p. ${bookPage}`],
+    [pf, shortDeck[pf] || "Slides", pp, `p. ${pp}`],
+  ];
+}
 const compact = matchMedia("(max-width:950px)");
 function closeMenu() {
   document.body.classList.toggle("closed", compact.matches);
@@ -496,14 +586,13 @@ function show(i, n) {
           show(a, 0);
         }),
     );
-  const [file, label, page] = slide
-    ? slide.source
-    : ["VZaV_skripta_dec2025.pdf", "VZaV lecture notes", l.page + 5];
-  $("#source").href = `material/${file}#page=${page}`;
-  $("#source").innerHTML =
-    icon("book") +
-    `<span>${label}<small>${slide ? `PDF · p. ${page}` : `${l.ref} · p. ${l.page}`}</small></span>` +
-    icon("link");
+  const srcs = resolveSources(i, n, l, slide);
+  $("#sources").innerHTML = srcs
+    .map(
+      ([file, label, page, sub]) =>
+        `<a href="material/${encodeURI(file)}#page=${page}" target="_blank" rel="noopener" title="${label} (${sub})"><span>${label}<small>${sub}</small></span>${icon("link")}</a>`,
+    )
+    .join("");
   $("#phases").innerHTML = (l.tabs ?? ["The idea", "Example run", "Python"])
     .map(
       (v, a) =>
