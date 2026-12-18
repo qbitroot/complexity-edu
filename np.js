@@ -634,10 +634,36 @@ const npLessons = [
     [
       [
         s10(9),
-        "Relativization · Why Diagonalization Isn't Enough",
-        "Give a TM an oracle tape $A$ that answers '$x \\stackrel{?}{\\in} A$' in 1 step. Does $\\mathrm{P}^? = \\mathrm{NP}^?$ depend on the oracle?",
+        "Oracle TMs & Baker–Gill–Solovay Relativization",
+        "An oracle TM $M^A$ has a query tape and states $q_?, q_{\\mathrm{yes}}, q_{\\mathrm{no}}$ that test '$x \\stackrel{?}{\\in} A$' in $1$ step.",
         oracleSvg,
-        "Baker, Gill & Solovay (1975) proved BOTH exist: oracle $A$ (any PSPACE-complete language) gives $\\mathrm{P}^A = \\mathrm{NP}^A$, while a diagonalized oracle $B$ gives $\\mathrm{P}^B \\ne \\mathrm{NP}^B$! Therefore, any proof technique that treats TMs as black boxes (relativizes) CANNOT resolve $\\mathrm{P} \\stackrel{?}{=} \\mathrm{NP}$!",
+        "Note $\\mathrm{P} \\stackrel{?}{=} \\mathrm{NP}$ is $\\mathrm{P}^\\emptyset \\stackrel{?}{=} \\mathrm{NP}^\\emptyset$. Baker, Gill & Solovay (1975) proved BOTH exist: an oracle $A$ where $\\mathrm{P}^A = \\mathrm{NP}^A$ and an oracle $B$ where $\\mathrm{P}^B \\ne \\mathrm{NP}^B$ — so any proof that relativizes (treats TMs as black boxes) CANNOT settle $\\mathrm{P} \\stackrel{?}{=} \\mathrm{NP}$!",
+      ],
+      [
+        s10(10),
+        "Proof · $\\exists A:\\; \\mathrm{P}^A = \\mathrm{NP}^A$",
+        "Pick $A$ to be ANY $\\mathrm{PSPACE}$-complete language (e.g. $\\mathrm{TQBF}$) and collapse the entire chain!",
+        table(
+          "Inclusion|Proof idea",
+          "$\\mathrm{PSPACE} \\subseteq \\mathrm{P}^A$|Given $L \\in \\mathrm{PSPACE}$, compute poly reduction $r(w)$ onto query tape, ask $r(w) \\stackrel{?}{\\in} A$ once!",
+          "$\\mathrm{P}^A \\subseteq \\mathrm{NP}^A$|Trivial (every deterministic oracle TM is a nondeterministic oracle TM).",
+          "$\\mathrm{NP}^A \\subseteq \\mathrm{NPSPACE}$|Simulate poly-time $M^A$ in poly space; answer each query $x \\stackrel{?}{\\in} A$ by running $A$'s $\\mathrm{PSPACE}$ decider $T_A(x)$!",
+          "$\\mathrm{NPSPACE} = \\mathrm{PSPACE}$|Savitch's Theorem $\\implies \\mathrm{PSPACE} \\subseteq \\mathrm{P}^A \\subseteq \\mathrm{NP}^A \\subseteq \\mathrm{PSPACE} \\implies \\mathrm{P}^A = \\mathrm{NP}^A$!",
+        ),
+        "Giving both $\\mathrm{P}$ and $\\mathrm{NP}$ a $\\mathrm{PSPACE}$-complete oracle neutralizes nondeterminism because $\\mathrm{PSPACE} = \\mathrm{NPSPACE}$ already absorbs it!",
+      ],
+      [
+        s10(11),
+        "Proof · $\\exists B:\\; \\mathrm{P}^B \\ne \\mathrm{NP}^B$",
+        "Define $L_B = \\{0^n \\mid \\exists x \\in B,\\; |x| = n\\} \\in \\mathrm{NP}^B$ and build $B$ in stages $i = 1, 2, \\dots$ to fool every poly oracle DTM $M_i^B$!",
+        table(
+          "Stage $i$ ($M_i^B(0^i)$, $i\\log i$ steps)|Rule for building $B_i$ & forbidden set $X$",
+          "Query $\\lvert x \\rvert \\le i - 1$|Answer from fixed $B_{i-1}$ ($q_{\\mathrm{yes}}$ if $x \\in B_{i-1}$, else $q_{\\mathrm{no}}$).",
+          "Query $\\lvert x \\rvert \\ge i$|Answer $q_{\\mathrm{no}}$ and freeze $x$ into $X$ (can NEVER enter $B$!).",
+          "If $M_i$ rejects|Add $\\Delta(i) = \\{0,1\\}^i \\setminus X$ to $B_i \\implies 0^i \\in L_B$ (fooled!).",
+          "If $M_i$ accepts / times out|Keep $B_i = B_{i-1}$ (no length-$i$ word in $B$) $\\implies 0^i \\notin L_B$!",
+        ),
+        "Why does $\\Delta(i)$ always have a free word? Total queries across stages $1\\dots i$ are $|X| \\le \\sum_{j=1}^i j\\log j < 2^i$! And since every poly DTM $M$ appears infinitely often in the enumeration, eventually $I\\log I \\ge I^s$ so $M$ halts in time and gets diagonalized!",
       ],
     ],
     [

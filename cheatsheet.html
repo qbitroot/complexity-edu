@@ -761,24 +761,47 @@
 
           <article class="card">
             <div class="card-top">
-              <h3>Ladner, Relativization &amp; (S)ETH</h3>
+              <h3>Ladner's Theorem &amp; (S)ETH</h3>
               <a class="go" href="index.html#np:5:0">P &amp; NP 06 ↗</a>
             </div>
             <div class="eq">
               $$\mathrm{P}\ne\mathrm{NP}\implies\exists
-              L\in\mathrm{NP}\setminus(\mathrm{P}\cup\mathrm{NPC}),\qquad
-              \exists A:\mathrm{P}^A=\mathrm{NP}^A,\;\exists
-              B:\mathrm{P}^B\ne\mathrm{NP}^B$$
+              L\in\mathrm{NP}\setminus(\mathrm{P}\cup\mathrm{NPC})$$
+              $$\mathrm{ETH}:\; s_3 > 0\;\;(s_3\le\tfrac{\log_2 7}{3}),\qquad
+              \mathrm{SETH}:\;\lim_{k\to\infty} s_k = 1$$
             </div>
             <p>
-              <strong>ETH:</strong> $s_3>0$ (no $2^{o(n)}$ 3-SAT;
-              $s_3\le\frac{\log_2 7}{3}<1$).
-              <strong>SETH:</strong> $\lim_{k\to\infty} s_k=1$. Relativizing
-              proofs cannot settle $\mathrm{P}\stackrel{?}{=}\mathrm{NP}$.
+              Ladner builds $L=\{x\in\mathrm{SAT}\mid f(|x|)\text{ even}\}$ via
+              delayed diagonalization (candidates: Graph Isomorphism, Factoring,
+              Discrete Log). By Sparsification Lemma, $\exists k: s_k>0 \iff
+              s_3>0$. (<a href="index.html#np:5:4">(S)ETH ↗</a>)
             </p>
           </article>
 
           <article class="card green">
+            <div class="card-top">
+              <h3>Oracles &amp; Relativization (Baker–Gill–Solovay)</h3>
+              <a class="go" href="index.html#np:5:1">P &amp; NP 06 ↗</a>
+            </div>
+            <div class="eq">
+              $$\exists
+              A\;(\mathrm{PSPACE}\text{-C}):\;\mathrm{P}^A=\mathrm{NP}^A,\qquad
+              \exists B:\;\mathrm{P}^B\ne\mathrm{NP}^B$$
+            </div>
+            <p>
+              Oracle TM $M^A$ answers $x\stackrel{?}{\in} A$ in 1 step
+              ($q_?,q_{\mathrm{yes}},q_{\mathrm{no}}$). For $A$:
+              $\mathrm{PSPACE}\subseteq\mathrm{P}^A\subseteq\mathrm{NP}^A\subseteq\mathrm{NPSPACE}=\mathrm{PSPACE}$
+              (<a href="index.html#np:5:2">↗</a>). For $B$:
+              $L_B=\{0^n\mid\exists x\in
+              B,|x|=n\}\in\mathrm{NP}^B\setminus\mathrm{P}^B$ via stage-$i$
+              diagonalization ($|X|<2^i$, <a href="index.html#np:5:3">↗</a>).
+              Relativizing proofs cannot settle
+              $\mathrm{P}\stackrel{?}{=}\mathrm{NP}$.
+            </p>
+          </article>
+
+          <article class="card wide">
             <div class="card-top">
               <h3>PSPACE, NL &amp; EXPSPACE Completeness</h3>
               <a class="go" href="index.html#np:6:0">P &amp; NP 07–08 ↗</a>
